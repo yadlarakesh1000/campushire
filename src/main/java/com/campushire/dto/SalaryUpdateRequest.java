@@ -1,5 +1,7 @@
 package com.campushire.dto;
 
-public record SalaryUpdateRequest(double salaryLpa) {
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record SalaryUpdateRequest( @JsonProperty (required = true) double salaryLpa) {
   
 }

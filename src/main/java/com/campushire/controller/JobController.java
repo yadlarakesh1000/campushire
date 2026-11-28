@@ -1,5 +1,7 @@
 package com.campushire.controller;
 
+import com.campushire.dto.JobRequest;
+import com.campushire.dto.JobResponse;
 import com.campushire.dto.SalaryUpdateRequest;
 import com.campushire.entity.Job;
 import com.campushire.service.JobService;
@@ -38,8 +40,8 @@ public class JobController {
     
     
    @GetMapping("/{id}")
-    public ResponseEntity<Job> getJobById(@PathVariable Long id) {
-        Job job = jobService.getJobById(id);
+    public ResponseEntity<JobResponse> getJobById(@PathVariable Long id) {
+        JobResponse job = jobService.getJobById(id);
         if (job == null) {
             return ResponseEntity.notFound().build();
         }
@@ -47,15 +49,15 @@ public class JobController {
     }
 
     @PostMapping
-    public ResponseEntity<Job> createJob(@RequestBody Job job) {
-        Job saved = jobService.createJob(job);
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(saved.getId()).toUri();
+    public ResponseEntity<JobResponse> createJob(@RequestBody JobRequest job) {
+        JobResponse saved = jobService.createJob(job);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(saved.id()).toUri();
         return ResponseEntity.created(location).body(saved);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Job> updateJob(@PathVariable Long id, @RequestBody Job job) {
-        Job updated = jobService.updateJob(id, job);
+    public ResponseEntity<JobResponse> updateJob(@PathVariable Long id, @RequestBody JobRequest job) {
+        JobResponse updated = jobService.updateJob(id, job);
         if(updated==null){
           return ResponseEntity.notFound().build();
         }
@@ -68,8 +70,8 @@ public class JobController {
         return ResponseEntity.noContent().build();
     }
     @PatchMapping("/{id}/salary")
-     public ResponseEntity<Job> updateSalary(@PathVariable Long id,@RequestBody SalaryUpdateRequest request ){
-      Job response = jobService.updateSalary(id, request.salaryLpa());
+     public ResponseEntity<JobResponse> updateSalary(@PathVariable Long id,@RequestBody SalaryUpdateRequest request ){
+      JobResponse response = jobService.updateSalary(id, request.salaryLpa());
       if(response==null){
         return ResponseEntity.notFound().build();
       }

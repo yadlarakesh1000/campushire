@@ -1,5 +1,7 @@
 package com.campushire.controller;
 
+import com.campushire.dto.StudentRequest;
+import com.campushire.dto.StudentResponse;
 import com.campushire.entity.Student;
 import com.campushire.service.StudentService;
 
@@ -20,13 +22,13 @@ public class StudentController {
     }
 
     @GetMapping
-    public List<Student> getAllStudents() {
+    public List<StudentResponse> getAllStudents() {
         return studentService.getAllStudents();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
-        Student student = studentService.getStudentById(id);
+    public ResponseEntity<StudentResponse> getStudentById(@PathVariable Long id) {
+        StudentResponse student = studentService.getStudentById(id);
         if (student == null) {
             return ResponseEntity.notFound().build();
         }
@@ -34,13 +36,13 @@ public class StudentController {
     }
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public Student createStudent(@RequestBody Student student) {
+    public StudentResponse createStudent(@RequestBody StudentRequest student) {
         return studentService.createStudent(student);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student student) {
-           Student updated = studentService.updateStudent(id, student);
+    public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id, @RequestBody StudentRequest student) {
+           StudentResponse updated = studentService.updateStudent(id, student);
            if(updated==null){
             return ResponseEntity.notFound().build();
            }

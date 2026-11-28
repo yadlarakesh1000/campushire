@@ -1,50 +1,60 @@
 package com.campushire.service;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 
+import com.campushire.dto.StudentRequest;
+import com.campushire.dto.StudentResponse;
 import com.campushire.entity.Student;
 import com.campushire.event.StudentRegisteredEvent;
+import com.campushire.mapper.JobMapper;
+import com.campushire.mapper.StudentMapper;
 import com.campushire.repository.StudentRepository;
 
 import lombok.RequiredArgsConstructor;
 
-@Service
+@Service 
 @RequiredArgsConstructor
 public class StudentService {
-
+     private  final StudentMapper studentMapper;
     private final StudentRepository studentRepository;
     private final ApplicationEventPublisher publisher;
 
-    public List<Student> getAllStudents() {
-        return studentRepository.findAll();
+    public List<StudentResponse> getAllStudents() {
+        List<Student> students = studentRepository.findAll();
+        List<StudentResponse> responses = new ArrayList<>();
+         for(Student student: students){
+              responses.add(studentMapper.toResponse(student));
+         }
+         return responses;
     }
 
-    public Student getStudentById(Long id) {
-        return studentRepository.findById(id).orElse(null);
+    public StudentResponse getStudentById(Long id) {
+        return studentRepository.findById(id).map(studentMapper::toResponse).orElse(null);
     }
    
   
-    public Student createStudent(Student student) {
+    public StudentResponse createStudent(StudentRequest request) {
+        Student  student = studentMapper.toEntity(request);
         Student saved = studentRepository.save(student);
          publisher.publishEvent(new StudentRegisteredEvent(student.getId(), student.getEmail()));
-        return saved;
+        return studentMapper.toResponse(saved);
         //notifier.send(student.getEmail(),"welcome to campushire");
         //return studentRepository.save(student);
     }
       
-    public Student updateStudent(Long id, Student student) {
+    public StudentResponse updateStudent(Long id, StudentRequest request) {
         if(!studentRepository.existsById(id)){
             return null;
         }
+        Student student = studentMapper.toEntity(request);
         student.setId(id);
-        return studentRepository.save(student);
+        Student saved = studentRepository.save(student);
+        return studentMapper.toResponse(saved);
     }
 
     public void deleteStudent(Long id) {
