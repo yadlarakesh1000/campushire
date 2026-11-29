@@ -11,6 +11,7 @@ import com.campushire.dto.StudentRequest;
 import com.campushire.dto.StudentResponse;
 import com.campushire.entity.Student;
 import com.campushire.event.StudentRegisteredEvent;
+import com.campushire.exception.ResourceNotFoundException;
 import com.campushire.mapper.JobMapper;
 import com.campushire.mapper.StudentMapper;
 import com.campushire.repository.StudentRepository;
@@ -34,9 +35,8 @@ public class StudentService {
     }
 
     public StudentResponse getStudentById(Long id) {
-        return studentRepository.findById(id).map(studentMapper::toResponse).orElse(null);
+          return studentMapper.toResponse(findStudent(id));
     }
-   
   
     public StudentResponse createStudent(StudentRequest request) {
         Student  student = studentMapper.toEntity(request);
@@ -48,16 +48,18 @@ public class StudentService {
     }
       
     public StudentResponse updateStudent(Long id, StudentRequest request) {
-        if(!studentRepository.existsById(id)){
-            return null;
-        }
-        Student student = studentMapper.toEntity(request);
+         
+        Student student = findStudent(id);
         student.setId(id);
         Student saved = studentRepository.save(student);
         return studentMapper.toResponse(saved);
     }
 
     public void deleteStudent(Long id) {
+         findStudent(id);
         studentRepository.deleteById(id);
+    }
+    private Student findStudent(Long id){
+         return studentRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Student", id));
     }
 }
