@@ -5,6 +5,8 @@ import com.campushire.dto.StudentResponse;
 import com.campushire.entity.Student;
 import com.campushire.service.StudentService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,12 +38,12 @@ public class StudentController {
     }
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public StudentResponse createStudent(@RequestBody StudentRequest student) {
+    public StudentResponse createStudent(@RequestBody @Valid  StudentRequest student) {
         return studentService.createStudent(student);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id, @RequestBody StudentRequest student) {
+    public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id, @RequestBody @Valid  StudentRequest student) {
            StudentResponse updated = studentService.updateStudent(id, student);
            if(updated==null){
             return ResponseEntity.notFound().build();
