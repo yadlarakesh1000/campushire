@@ -20,15 +20,20 @@ public record CampusHireProperties (
       @NotNull @PositiveOrZero  Double minSalaryLpa,
       @NotEmpty List<String> featuredCompanies,
       @NotBlank  String currency,
-      @Valid @NotNull Seed seed){
+      @Valid @NotNull Seed seed,
+    @Valid  @NotNull  Storage storage  ){
+  public record  Seed(
+      @NotNull Resource jobsFile,
+      @DefaultValue("1MB") DataSize maxFileSize
+   ) {
+   }
 
-        public record Seed(
-                @NotNull Resource jobsFile,
-                @DefaultValue ("1MB") DataSize maxFilSize)   {
-
-                }             
-        
-      }
+   public record Storage(
+      @NotBlank String resumeDir,
+      @DefaultValue("2MB") DataSize maxResumeSize
+   ) {
+   }
+}
 
 
 

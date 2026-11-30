@@ -35,7 +35,7 @@ public class SeedDataLoader {
         this.jobRepository = jobRepository;
         this.clock = clock;
         this.jobFiles=properties.seed().jobsFile();
-        this.maxFileSize=properties.seed().maxFilSize();
+        this.maxFileSize=properties.seed().maxFileSize();
     }
 
     @PostConstruct
