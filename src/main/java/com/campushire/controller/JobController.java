@@ -10,6 +10,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -53,14 +54,14 @@ public class JobController {
         return ResponseEntity.ok(job);
     }
 
-    @PostMapping
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<JobResponse> createJob(@RequestBody @Valid JobRequest job) {
         JobResponse saved = jobService.createJob(job);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(saved.id()).toUri();
         return ResponseEntity.created(location).body(saved);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}",consumes=MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<JobResponse> updateJob(@PathVariable Long id, @RequestBody @Valid  JobRequest job) {
         JobResponse updated = jobService.updateJob(id, job);
         if(updated==null){
@@ -74,7 +75,7 @@ public class JobController {
         jobService.deleteJob(id);
         return ResponseEntity.noContent().build();
     }
-    @PatchMapping("/{id}/salary")
+    @PatchMapping(value = "/{id}/salary",consumes = MediaType.APPLICATION_JSON_VALUE)
      public ResponseEntity<JobResponse> updateSalary(@PathVariable Long id,@RequestBody @Valid SalaryUpdateRequest request ){
       JobResponse response = jobService.updateSalary(id, request.salaryLpa());
       if(response==null){

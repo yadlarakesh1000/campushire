@@ -8,6 +8,7 @@ import com.campushire.service.StudentService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,12 +38,12 @@ public class StudentController {
         return ResponseEntity.ok(student);
     }
     @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public StudentResponse createStudent(@RequestBody @Valid  StudentRequest student) {
         return studentService.createStudent(student);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id, @RequestBody @Valid  StudentRequest student) {
            StudentResponse updated = studentService.updateStudent(id, student);
            if(updated==null){
