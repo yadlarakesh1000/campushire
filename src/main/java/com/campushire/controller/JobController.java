@@ -2,6 +2,7 @@ package com.campushire.controller;
 
 import com.campushire.dto.JobRequest;
 import com.campushire.dto.JobResponse;
+import com.campushire.dto.PageResponse;
 import com.campushire.dto.SalaryUpdateRequest;
 import com.campushire.entity.Job;
 import com.campushire.service.JobService;
@@ -10,6 +11,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,8 +20,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 
@@ -84,5 +85,10 @@ public class JobController {
       return ResponseEntity.ok(response);
      }
    
-    
+     @GetMapping("/paged") 
+    public PageResponse<JobResponse> getJobsPage(
+            @RequestParam(defaultValue = "0") @PositiveOrZero double minSalary, 
+            @PageableDefault(size = 5, sort = "id") Pageable pageable) { 
+        return PageResponse.from(jobService.getJobsPage(minSalary, pageable));
+    }
 }

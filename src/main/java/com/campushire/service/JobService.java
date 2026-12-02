@@ -7,6 +7,9 @@ import com.campushire.entity.Job;
 import com.campushire.exception.ResourceNotFoundException;
 import com.campushire.mapper.JobMapper;
 import com.campushire.repository.JobRepository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -60,5 +63,8 @@ public class JobService {
     }
     private Job findJob(Long id) {
         return jobRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Job", id));
+    }
+    public  Page<JobResponse> getJobsPage(double minSalary,Pageable pageable){
+          return jobRepository.findBySalaryLpaGreaterThanEqaul(minSalary, pageable).map(jobMapper::toResponse);
     }
 }
