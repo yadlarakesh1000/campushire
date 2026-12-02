@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
-@RequestMapping("/api/jobs")
+@RequestMapping({"/api/jobs","api/v1/jobs"})
 public class JobController {
 
     private final JobService jobService;
