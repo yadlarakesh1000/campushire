@@ -3,31 +3,34 @@ package com.campushire.service;
 import com.campushire.config.CampusHireProperties;
 import com.campushire.dto.JobRequest;
 import com.campushire.dto.JobResponse;
+import com.campushire.dto.JobStatsResponse;
 import com.campushire.entity.Job;
 import com.campushire.exception.ResourceNotFoundException;
 import com.campushire.mapper.JobMapper;
 import com.campushire.repository.JobRepository;
+import com.campushire.repository.JobStatsRepository;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@RequiredArgsConstructor 
 @Service
 public class JobService {
+    private final JobStatsRepository jobStatsRepository;
     private final JobMapper jobMapper;
     private final CampusHireProperties properties;
     private final JobRepository jobRepository;
     
-    public JobService(JobRepository jobRepository, JobMapper jobMapper,CampusHireProperties properties) {
-        this.jobRepository = jobRepository;
-        this.properties=properties;
-        this.jobMapper=jobMapper;
-    }
 
     private List<Job> getAllJobs() {
         return jobRepository.findAll();
+    }
+     public JobStatsResponse getStats() {
+        return jobStatsRepository.fetchStats();
     }
 
     public JobResponse getJobById(Long id) {
@@ -65,6 +68,6 @@ public class JobService {
         return jobRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Job", id));
     }
     public  Page<JobResponse> getJobsPage(double minSalary,Pageable pageable){
-          return jobRepository.findBySalaryLpaGreaterThanEqaul(minSalary, pageable).map(jobMapper::toResponse);
+          return jobRepository.findBySalaryLpaGreaterThanEqual(minSalary, pageable).map(jobMapper::toResponse);
     }
 }

@@ -2,6 +2,7 @@ package com.campushire.controller;
 
 import com.campushire.dto.JobRequest;
 import com.campushire.dto.JobResponse;
+import com.campushire.dto.JobStatsResponse;
 import com.campushire.dto.PageResponse;
 import com.campushire.dto.SalaryUpdateRequest;
 import com.campushire.entity.Job;
@@ -20,6 +21,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -91,4 +95,9 @@ public class JobController {
             @PageableDefault(size = 5, sort = "id") Pageable pageable) { 
         return PageResponse.from(jobService.getJobsPage(minSalary, pageable));
     }
+        @GetMapping("/stats")
+        public JobStatsResponse getJobStats() {
+            return jobService.getStats();
+        }
+        
 }
