@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Size;
 
 public record StudentRequest(
         @NotBlank @Size (min = 2, max = 60) String name,
-        @NotBlank @Email String email,
+        @NotBlank @Email @Size(max=120) String email,
         @NotBlank @ValidBranch String branch,
         @NotNull @DecimalMin ("0.0") @DecimalMax ("10.0") @Digits (integer = 2, fraction = 2) Double cgpa){
   

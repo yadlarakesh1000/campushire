@@ -23,6 +23,7 @@ public class JobMapper {
 
     public JobResponse toResponse(Job job) {
         return new JobResponse(job.getId(), job.getTitle(), job.getCompany(),
-                job.getLocation(), job.getSalaryLpa());
+                job.getLocation(), job.getSalaryLpa(),
+                job.getStatus(), job.getCreatedAt(), job.getUpdatedAt());
     }
 }

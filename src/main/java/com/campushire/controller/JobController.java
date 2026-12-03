@@ -9,6 +9,7 @@ import com.campushire.entity.Job;
 import com.campushire.service.JobService;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
@@ -21,8 +22,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 
@@ -43,6 +42,12 @@ public class JobController {
     public List<Job> getFeaturedJobs() {
          return  jobService.getFeaturedJobs();
     }
+    @GetMapping("/top-paid")
+    public List<JobResponse> getTopPaidJobs(@RequestParam(defaultValue = "3")
+      @Positive @Max(50) int limit) {
+        return  jobService.getTopPaidJobs(limit);
+    }
+    
     @GetMapping
     public List<Job> getJobs(@RequestParam(required=false)String location,
                             @RequestParam (defaultValue = "0") @PositiveOrZero double minSalary){
@@ -75,6 +80,10 @@ public class JobController {
         return ResponseEntity.ok(updated);
     }
 
+    @PatchMapping("/{id}/close")
+    public JobResponse closeJob(@PathVariable @Positive Long id) {
+        return jobService.closeJob(id);
+    }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
         jobService.deleteJob(id);
