@@ -56,9 +56,21 @@ public class JobService {
     public void deleteJob(Long id) {
         jobRepository.deleteById(id);
     }
-    public List<Job> getFeaturedJobs(){
-         return getAllJobs().stream().filter(job -> properties.featuredCompanies().contains(job.getCompany())).filter(job -> job.getSalaryLpa() >= properties.minSalaryLpa()).toList();
+    public List<JobResponse> getFeaturedJobs() {
+        return jobRepository.findByCompanyInAndSalaryLpaGreaterThanEqual(
+                        properties.featuredCompanies(), properties.minSalaryLpa()).stream()
+                .map(jobMapper::toResponse)
+                .toList();
+    }
+     public List<JobResponse> getLatestOpenJobs() {
+        return jobRepository.findTop3ByStatusOrderByCreatedAtDescIdDesc(JobStatus.OPEN).stream()
+                .map(jobMapper::toResponse)
+                .toList();
+    }
 
+    public Page<JobResponse> searchOpenJobs(String keyword, Pageable pageable) {
+        return jobRepository.findByStatusAndTitleContainingIgnoreCase(JobStatus.OPEN, keyword, pageable)
+                .map(jobMapper::toResponse);
     }
     public JobResponse updateSalary(Long id, double salaryLpa) {
         Job job = findJob(id);

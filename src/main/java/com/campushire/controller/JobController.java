@@ -10,6 +10,7 @@ import com.campushire.service.JobService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
@@ -39,7 +40,7 @@ public class JobController {
     }
    
     @GetMapping("/featured")
-    public List<Job> getFeaturedJobs() {
+    public List<JobResponse> getFeaturedJobs() {
          return  jobService.getFeaturedJobs();
     }
     @GetMapping("/top-paid")
@@ -108,5 +109,16 @@ public class JobController {
         public JobStatsResponse getJobStats() {
             return jobService.getStats();
         }
+        @GetMapping("/latest")                                                  
+    public List<JobResponse> getLatestOpenJobs() {
+        return jobService.getLatestOpenJobs();
+    }
+
+    @GetMapping("/search")
+    public PageResponse<JobResponse> searchOpenJobs(
+            @RequestParam @NotBlank String keyword,                        
+            @PageableDefault(size = 5, sort = "id") Pageable pageable) {
+        return PageResponse.from(jobService.searchOpenJobs(keyword, pageable));
+    }
         
 }
